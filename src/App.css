@@ -1,0 +1,205 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f1a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ── App Layout ── */
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #818cf8, #a78bfa, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p { color: #94a3b8; margin-top: .4rem; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.tab {
+  padding: .5rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: all .2s;
+}
+
+.tab:hover { border-color: #818cf8; color: #c7d2fe; }
+.tab.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+/* ── Example Card ── */
+.example-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.example-card h2 { font-size: 1.3rem; }
+
+.concept {
+  background: #0f172a;
+  border-left: 3px solid #818cf8;
+  padding: .6rem 1rem;
+  border-radius: .4rem;
+  font-size: .85rem;
+  color: #a5b4fc;
+}
+
+.concept code {
+  background: #1e293b;
+  padding: .1rem .4rem;
+  border-radius: .3rem;
+  color: #38bdf8;
+}
+
+/* ── Docs list ── */
+.doc {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  font-size: .9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 1rem 1.2rem;
+  border-radius: .6rem;
+  border: 1px solid #1e293b;
+}
+
+.doc li code {
+  color: #38bdf8;
+  background: #1e293b;
+  padding: .1rem .35rem;
+  border-radius: .3rem;
+  font-size: .82rem;
+}
+
+/* ── Counter UI ── */
+.counter-ui {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.counter-ui button {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid #4f46e5;
+  background: #1e293b;
+  color: #a5b4fc;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.counter-ui button:hover { background: #4f46e5; color: #fff; }
+.count { font-size: 3rem; font-weight: 700; color: #818cf8; min-width: 4rem; text-align: center; }
+
+/* ── Shared secondary button ── */
+.btn-secondary {
+  padding: .5rem 1.2rem;
+  background: transparent;
+  border: 1px solid #475569;
+  border-radius: .5rem;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: .9rem;
+  align-self: center;
+  transition: all .2s;
+}
+.btn-secondary:hover { border-color: #818cf8; color: #c7d2fe; }
+
+/* ── Todos ── */
+.todo-input {
+  display: flex;
+  gap: .6rem;
+}
+
+.todo-input input {
+  flex: 1;
+  padding: .6rem .9rem;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: .5rem;
+  color: #e2e8f0;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.todo-input input:focus { border-color: #818cf8; }
+
+.todo-input button, .user-buttons button {
+  padding: .6rem 1.1rem;
+  background: #4f46e5;
+  border: none;
+  border-radius: .5rem;
+  color: #fff;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: background .2s;
+}
+.todo-input button:hover, .user-buttons button:hover { background: #6366f1; }
+
+.todo-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+
+.todo-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .6rem .9rem;
+  background: #0f172a;
+  border-radius: .5rem;
+  border: 1px solid #1e293b;
+}
+
+.todo-list li span { cursor: pointer; flex: 1; }
+.todo-list li.done span { text-decoration: line-through; color: #475569; }
+.todo-list li button { background: none; border: none; cursor: pointer; font-size: 1rem; }
+.empty { text-align: center; color: #475569; font-size: .9rem; }
+
+/* ── User / Async ── */
+.user-buttons { display: flex; gap: .6rem; flex-wrap: wrap; }
+.user-buttons .btn-secondary { align-self: auto; }
+
+.status { padding: .6rem 1rem; border-radius: .5rem; font-size: .9rem; }
+.status.loading { background: #1e3a5f; color: #7dd3fc; }
+.status.error   { background: #3b1a1a; color: #fca5a5; }
+
+.user-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: .6rem;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  font-size: .95rem;
+}
